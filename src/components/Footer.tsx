@@ -107,6 +107,7 @@ const Footer = () => {
                   About Us
                 </Link>
               </li>
+              <li><Link to="/blog" className="text-muted-foreground hover:text-frauwa-800 transition-colors flex items-center group"><ArrowRight size={14} className="mr-1 opacity-0 group-hover:opacity-100 transition-opacity" />Journal</Link></li>
               <li>
                 <a 
                   href="#contact" 
