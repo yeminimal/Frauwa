@@ -1,5 +1,6 @@
 
 import type { Config } from "tailwindcss";
+import tailwindcssAnimate from "tailwindcss-animate";
 
 export default {
 	darkMode: ["class"],
@@ -68,24 +69,24 @@ export default {
 					ring: 'hsl(var(--sidebar-ring))'
 				},
 				brand: {
-					'primary': '#0D4D33',
-					'secondary': '#105939',
-					'light': '#F4F7F2',
-					'cream': '#F9F8F0',
-					'beige': '#D6C9A0',
-					'accent': '#88A176',
+					'primary': '#193C31',
+					'secondary': '#193C31',
+					'light': '#F6F7F5',
+					'cream': '#F6F7F5',
+					'beige': '#B8AA90',
+					'accent': '#77807A',
 				},
 				frauwa: {
-					'50': '#F4F7F2',
-					'100': '#E8EFE4',
-					'200': '#D1DFCA',
-					'300': '#A6C195',
-					'400': '#88A176',
-					'500': '#5C7A4D',
-					'600': '#456339',
-					'700': '#344B2B',
-					'800': '#0D4D33',
-					'900': '#105939',
+					'50': '#F6F7F5',
+					'100': '#F6F7F5',
+					'200': '#77807A',
+					'300': '#77807A',
+					'400': '#77807A',
+					'500': '#193C31',
+					'600': '#193C31',
+					'700': '#193C31',
+					'800': '#193C31',
+					'900': '#193C31',
 				},
 			},
 			borderRadius: {
@@ -94,7 +95,7 @@ export default {
 				sm: 'calc(var(--radius) - 4px)'
 			},
 			fontFamily: {
-				sans: ['Inter', 'system-ui', 'sans-serif'],
+				sans: ['DM Sans', 'system-ui', 'sans-serif'],
 				display: ['Playfair Display', 'serif'],
 			},
 			letterSpacing: {
@@ -155,5 +156,5 @@ export default {
 			}
 		}
 	},
-	plugins: [require("tailwindcss-animate")],
+	plugins: [tailwindcssAnimate],
 } satisfies Config;

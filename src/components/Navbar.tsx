@@ -56,7 +56,7 @@ const Navbar = () => {
     <header 
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out-quint py-4 px-4 sm:px-6 md:px-8",
-        isScrolled ? "bg-white/80 backdrop-blur-md shadow-smooth" : "bg-transparent"
+        isScrolled ? "bg-background/90 backdrop-blur-md shadow-smooth" : "bg-transparent"
       )}
     >
       <div className="container max-w-7xl mx-auto">
@@ -93,6 +93,7 @@ const Navbar = () => {
             >
               Projects
             </Link>
+            <Link to="/blog" className={`${!isScrolled && location.pathname === '/' ? 'text-white/80 hover:text-white' : 'text-frauwa-800/80 hover:text-frauwa-800'} transition-colors font-medium text-sm hover:scale-105 duration-200`}>Journal</Link>
             <a 
               href="#contact" 
               onClick={(e) => handleNavigation(e, 'contact')}
@@ -106,7 +107,7 @@ const Navbar = () => {
           <div className="hidden md:block">
             <Button 
               variant={!isScrolled && location.pathname === '/' ? "outline" : "default"} 
-              className={`${!isScrolled && location.pathname === '/' ? 'bg-white text-frauwa-800 border-white hover:bg-white/90' : 'bg-frauwa-800 hover:bg-frauwa-900 text-white'} rounded-full px-6 button-hover-effect group`}
+              className={`${!isScrolled && location.pathname === '/' ? 'bg-primary-foreground text-frauwa-800 border-primary-foreground hover:bg-primary-foreground/90' : 'bg-frauwa-800 hover:bg-frauwa-900 text-white'} rounded-full px-6 button-hover-effect group`}
               onClick={scrollToContact}
             >
               <WhatsappIcon className={`mr-2 h-4 w-4 ${!isScrolled && location.pathname === '/' ? 'text-frauwa-800' : 'text-white'} group-hover:scale-110 transition-transform`} />
@@ -127,7 +128,7 @@ const Navbar = () => {
       
       {/* Mobile Menu Overlay - Always white background regardless of scroll position */}
       {isMobileMenuOpen && (
-        <div className="fixed inset-0 z-40 bg-white flex flex-col pt-20 pb-6 px-6 md:hidden animate-fade-in">
+        <div className="fixed inset-0 z-40 bg-background flex flex-col pt-20 pb-6 px-6 md:hidden animate-fade-in">
           {/* Close button at the top */}
           <button 
             onClick={() => setIsMobileMenuOpen(false)}
@@ -166,6 +167,7 @@ const Navbar = () => {
             >
               Projects
             </Link>
+            <Link to="/blog" className="text-frauwa-800 font-medium text-lg transition-colors hover:text-frauwa-600" onClick={() => setIsMobileMenuOpen(false)}>Journal</Link>
             <a 
               href="#contact" 
               onClick={(e) => handleNavigation(e, 'contact')}

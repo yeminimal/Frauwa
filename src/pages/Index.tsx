@@ -10,6 +10,7 @@ import Gallery from '../components/Gallery';
 import Contact from '../components/Contact';
 import Footer from '../components/Footer';
 import CallToAction from '../components/CallToAction';
+import BlogSection from '../components/BlogSection';
 
 const Index = () => {
   useEffect(() => {
@@ -45,8 +46,8 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
-        <title>Frauwa Roofs & Interior Decor | Premium Roofing & Interior Solutions</title>
-        <meta name="description" content="Frauwa Roofs & Interior Decor offers premium roofing, interior and exterior décor services across Nigeria. Specializing in aluminum roofing, gerrard roofing, UV marble sheets, and more." />
+        <title>FRAUWA | Considered Roofing & Interiors</title>
+        <meta name="description" content="FRAUWA creates considered roofing, interior and exterior spaces across Nigeria. Discover our work, materials, and journal." />
         <meta name="keywords" content="roofing Nigeria, interior decor Nigeria, aluminum roofing, gerrard roofing, roof cladding, UV marble sheets, WPC sheets, sintered stones, 3D wall panels, window fabrication, exterior wall claddings, office space design, Nigerian interior designer, premium roofing solutions, Frauwa" />
         <meta name="author" content="Frauwa Roofs & Interior Decor" />
         <meta property="og:title" content="Frauwa Roofs & Interior Decor | Premium Roofing & Interior Solutions" />
@@ -66,6 +67,7 @@ const Index = () => {
         <InteriorServices />
         <ExteriorServices />
         <Gallery />
+        <BlogSection />
         <CallToAction />
         <Contact />
       </main>

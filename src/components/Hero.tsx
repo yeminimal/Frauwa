@@ -1,88 +1,48 @@
-
-import React, { useEffect } from 'react';
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
-import { WhatsappIcon } from './icons';
+import { WhatsappIcon } from "./icons";
 
 const Hero = () => {
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollTop = window.scrollY;
-      const parallaxBg = document.querySelector('.parallax-bg') as HTMLElement;
-
-      if (parallaxBg) {
-        parallaxBg.style.transform = `translateY(${scrollTop * 0.4}px)`;
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const scrollToContact = () => {
-    const contactSection = document.getElementById('contact');
-    if (contactSection) {
-      contactSection.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const scrollToServices = () => {
-    const servicesSection = document.getElementById('roofing');
-    if (servicesSection) {
-      servicesSection.scrollIntoView({ behavior: 'smooth' });
-    }
+  const scrollTo = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
-    <section className="relative h-screen min-h-[600px] flex items-center justify-center overflow-hidden">
-      {/* Background Image */}
-      <div 
-        className="absolute inset-0 w-full h-full bg-cover bg-center bg-no-repeat"
-        style={{
-          backgroundImage: `url('/lovable-uploads/1292275b-3430-4613-80bf-05939fca7ff5.png')`,
-          zIndex: 0
-        }}
+    <section className="relative flex min-h-[650px] h-[88svh] max-h-[980px] items-end overflow-hidden bg-primary">
+      <img
+        src="/lovable-uploads/1292275b-3430-4613-80bf-05939fca7ff5.png"
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 h-full w-full object-cover object-center"
       />
-      
-      {/* Green Gradient Overlay */}
-      <div 
-        className="absolute inset-0 w-full h-full"
-        style={{
-          background: `linear-gradient(135deg, rgba(166, 193, 149, 0.7) 0%, rgba(13, 77, 51, 0.7) 100%)`,
-          zIndex: 1,
-          mixBlendMode: 'multiply'
-        }}
-      />
-      
-      {/* Content */}
-      <div className="relative z-10 container mx-auto px-6 md:px-8 text-center md:text-left">
-        <div className="max-w-3xl">
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-display tracking-tightest text-white mb-6 leading-tight drop-shadow-lg" style={{ letterSpacing: "-0.036em" }}>
-            Elevate Your Space with Signature Roofing & Décor
-          </h1>
-          
-          <p className="text-white/80 text-lg md:text-xl mb-10 max-w-xl tracking-tighter drop-shadow-lg">
-            Premium roofing solutions and sophisticated interior & exterior décor services for the discerning Nigerian client.
-          </p>
-          
-          <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
-            <Button 
-              className="bg-white text-frauwa-800 hover:bg-white/90 rounded-full px-8 py-6 button-hover-effect group drop-shadow-lg"
-              onClick={scrollToContact}
-            >
-              <WhatsappIcon className="mr-2 h-5 w-5 text-frauwa-800 group-hover:rotate-12 transition-transform" />
-              Chat with Us
-            </Button>
-            <Button 
-              variant="outline" 
-              className="border-white text-white hover:bg-frauwa-800 hover:border-frauwa-800 bg-frauwa-800 rounded-full px-8 py-6 button-hover-effect group drop-shadow-lg"
-              onClick={scrollToServices}
-            >
-              Explore Services
-              <ArrowRight size={16} className="ml-2 group-hover:translate-x-1 transition-transform" />
-            </Button>
-          </div>
+      <div className="absolute inset-0 bg-primary/60" aria-hidden="true" />
+      <div className="absolute inset-0 bg-gradient-to-t from-primary/85 via-primary/20 to-primary/20" aria-hidden="true" />
+
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-6 pb-12 pt-36 md:px-12 md:pb-16 lg:px-16">
+        <p className="mb-5 text-xs font-medium uppercase tracking-[0.18em] text-primary-foreground/75">Architecture · Materials · Interiors</p>
+        <h1 className="max-w-5xl text-balance font-display text-5xl font-medium leading-[1.02] tracking-tightest text-primary-foreground md:text-7xl lg:text-8xl">
+          A more considered <em className="font-normal">home.</em>
+        </h1>
+        <p className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-primary-foreground/85 md:text-lg">
+          Thoughtful roofing and interiors, shaped around the way you live and built to last in the Nigerian climate.
+        </p>
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <Button
+            className="rounded-sm bg-background px-6 py-6 text-primary hover:bg-background/90"
+            onClick={() => scrollTo("contact")}
+          >
+            <WhatsappIcon className="mr-2 h-5 w-5" />
+            Talk to our team
+          </Button>
+          <Button
+            variant="outline"
+            className="rounded-sm border-primary-foreground/60 bg-transparent px-6 py-6 text-primary-foreground hover:border-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground"
+            onClick={() => scrollTo("roofing")}
+          >
+            Explore our work <ArrowRight size={16} className="ml-2" />
+          </Button>
         </div>
+        <p className="mt-10 text-xs uppercase tracking-[0.14em] text-white/65">Residential and commercial · Across Nigeria</p>
       </div>
     </section>
   );
