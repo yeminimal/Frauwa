@@ -128,14 +128,17 @@ const Footer = () => {
             <Link to="/terms-of-service" className="transition-colors hover:text-paper">
               Terms of Service
             </Link>
-            <a
-              href="https://yeminimal.site/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-colors hover:text-paper"
-            >
-              designed by Williams Martins
-            </a>
+            <span>
+              designed and developed by{" "}
+              <a
+                href="https://willomarty.net.ng/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-paper"
+              >
+                Willomarty
+              </a>
+            </span>
           </div>
         </div>
       </div>
