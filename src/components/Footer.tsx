@@ -1,169 +1,139 @@
+import React from "react";
+import { Link } from "react-router-dom";
+import { Mail, Phone, Instagram, Facebook, Twitter, ArrowUpRight } from "lucide-react";
+import { site } from "@/data/site";
+import Logo from "./Logo";
+import { WhatsappIcon } from "./icons";
 
-import React from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { Phone, Mail, Instagram, Facebook, Twitter, ArrowRight } from 'lucide-react';
-import { WhatsappIcon } from './icons';
-import Logo from './Logo';
+const serviceLinks = [
+  { label: "Roofing systems", to: "/#services" },
+  { label: "Wall finishes", to: "/#services" },
+  { label: "Windows & fabrication", to: "/#services" },
+  { label: "Railings & balconies", to: "/#services" },
+  { label: "Exterior cladding", to: "/#services" },
+];
+
+const companyLinks = [
+  { label: "Projects", to: "/projects" },
+  { label: "Journal", to: "/journal" },
+  { label: "About", to: "/about" },
+  { label: "Contact", to: "/#contact" },
+];
+
+const socials = [
+  { label: "Instagram", href: "#", Icon: Instagram },
+  { label: "Facebook", href: "#", Icon: Facebook },
+  { label: "Twitter", href: "#", Icon: Twitter },
+];
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
-  const location = useLocation();
-  
-  // This function handles scrolling to sections or redirecting to the home page with anchor
-  const handleNavigation = (e: React.MouseEvent<HTMLAnchorElement>, sectionId: string) => {
-    e.preventDefault();
-    
-    if (location.pathname === '/') {
-      // If we're on the home page, just scroll to the section
-      const section = document.getElementById(sectionId);
-      if (section) {
-        section.scrollIntoView({ behavior: 'smooth' });
-      }
-    } else {
-      // If we're on another page, navigate to home with the hash
-      window.location.href = `/#${sectionId}`;
-    }
-  };
-  
+
   return (
-    <footer className="bg-frauwa-50 border-t border-frauwa-100 pt-16 pb-8">
-      <div className="container max-w-7xl mx-auto px-6 md:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12">
-          {/* Logo and description */}
-          <div className="md:col-span-4">
+    <footer className="bg-ink text-paper">
+      <div className="container-page pb-8 pt-16 md:pt-20">
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
+          <div className="md:col-span-5">
             <Logo />
-            <p className="text-muted-foreground max-w-md mt-6">
-              Premium roofing, interior, and exterior décor services for residential and commercial buildings across Nigeria. Elevating spaces with exceptional craftsmanship.
+            <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-paper/60">
+              Premium roofing, interior and exterior décor services for residential and commercial
+              buildings across Nigeria. Elevating spaces with exceptional craftsmanship.
             </p>
-            <div className="flex space-x-4 mt-6">
-              <a href="#" className="w-10 h-10 rounded-full bg-frauwa-100 text-frauwa-800 flex items-center justify-center hover:bg-frauwa-800 hover:text-white transition-colors">
-                <Instagram size={18} />
-              </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-frauwa-100 text-frauwa-800 flex items-center justify-center hover:bg-frauwa-800 hover:text-white transition-colors">
-                <Facebook size={18} />
-              </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-frauwa-100 text-frauwa-800 flex items-center justify-center hover:bg-frauwa-800 hover:text-white transition-colors">
-                <Twitter size={18} />
-              </a>
+            <div className="mt-7 flex gap-3">
+              {socials.map(({ label, href, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  aria-label={label}
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-paper/15 text-paper/80 transition-colors hover:border-paper/50 hover:text-paper"
+                >
+                  <Icon size={16} aria-hidden="true" />
+                </a>
+              ))}
             </div>
           </div>
-          
-          {/* Quick Links */}
+
           <div className="md:col-span-2">
-            <h3 className="font-semibold text-lg mb-4 text-frauwa-800">Services</h3>
-            <ul className="space-y-3">
-              <li>
-                <a 
-                  href="#roofing" 
-                  onClick={(e) => handleNavigation(e, 'roofing')}
-                  className="text-muted-foreground hover:text-frauwa-800 transition-colors flex items-center group"
-                >
-                  <ArrowRight size={14} className="mr-1 opacity-0 group-hover:opacity-100 transition-opacity" />
-                  Roofing
-                </a>
-              </li>
-              <li>
-                <a 
-                  href="#interior" 
-                  onClick={(e) => handleNavigation(e, 'interior')}
-                  className="text-muted-foreground hover:text-frauwa-800 transition-colors flex items-center group"
-                >
-                  <ArrowRight size={14} className="mr-1 opacity-0 group-hover:opacity-100 transition-opacity" />
-                  Interior
-                </a>
-              </li>
-              <li>
-                <a 
-                  href="#exterior" 
-                  onClick={(e) => handleNavigation(e, 'exterior')}
-                  className="text-muted-foreground hover:text-frauwa-800 transition-colors flex items-center group"
-                >
-                  <ArrowRight size={14} className="mr-1 opacity-0 group-hover:opacity-100 transition-opacity" />
-                  Exterior
-                </a>
-              </li>
+            <h2 className="font-mono text-[11px] font-medium uppercase tracking-label text-paper/40">Services</h2>
+            <ul className="mt-5 space-y-3">
+              {serviceLinks.map((link) => (
+                <li key={link.label}>
+                  <Link to={link.to} className="text-[14px] text-paper/70 transition-colors hover:text-paper">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
-          
-          {/* Company */}
+
           <div className="md:col-span-2">
-            <h3 className="font-semibold text-lg mb-4 text-frauwa-800">Company</h3>
-            <ul className="space-y-3">
-              <li>
-                <Link 
-                  to="/projects" 
-                  className="text-muted-foreground hover:text-frauwa-800 transition-colors flex items-center group"
-                >
-                  <ArrowRight size={14} className="mr-1 opacity-0 group-hover:opacity-100 transition-opacity" />
-                  Projects
-                </Link>
-              </li>
-              <li>
-                <Link 
-                  to="/about" 
-                  className="text-muted-foreground hover:text-frauwa-800 transition-colors flex items-center group"
-                >
-                  <ArrowRight size={14} className="mr-1 opacity-0 group-hover:opacity-100 transition-opacity" />
-                  About Us
-                </Link>
-              </li>
-              <li>
-                <a 
-                  href="#contact" 
-                  onClick={(e) => handleNavigation(e, 'contact')}
-                  className="text-muted-foreground hover:text-frauwa-800 transition-colors flex items-center group"
-                >
-                  <ArrowRight size={14} className="mr-1 opacity-0 group-hover:opacity-100 transition-opacity" />
-                  Contact
-                </a>
-              </li>
+            <h2 className="font-mono text-[11px] font-medium uppercase tracking-label text-paper/40">Company</h2>
+            <ul className="mt-5 space-y-3">
+              {companyLinks.map((link) => (
+                <li key={link.label}>
+                  <Link to={link.to} className="text-[14px] text-paper/70 transition-colors hover:text-paper">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
-          
-          {/* Contact Info */}
-          <div className="md:col-span-4">
-            <h3 className="font-semibold text-lg mb-4 text-frauwa-800">Contact</h3>
-            <ul className="space-y-4">
+
+          <div className="md:col-span-3">
+            <h2 className="font-mono text-[11px] font-medium uppercase tracking-label text-paper/40">Contact</h2>
+            <ul className="mt-5 space-y-3 text-[14px] text-paper/70">
+              <li>{site.area}</li>
               <li>
-                <span className="text-muted-foreground">
-                  We deliver anywhere within Nigeria
-                </span>
-              </li>
-              <li>
-                <a href="https://wa.me/+2348136137737" className="text-muted-foreground hover:text-frauwa-800 transition-colors flex items-center">
-                  <WhatsappIcon size={16} className="mr-2 text-[#25D366]" />
-                  +234 813 613 7737 (WhatsApp)
+                <a
+                  href={site.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2.5 transition-colors hover:text-paper"
+                >
+                  <WhatsappIcon size={15} className="shrink-0 text-sage-light" />
+                  {site.whatsapp} (WhatsApp)
                 </a>
               </li>
               <li>
-                <a href="tel:+2347083330386" className="text-muted-foreground hover:text-frauwa-800 transition-colors flex items-center">
-                  <Phone size={16} className="mr-2 text-frauwa-800" />
-                  +234 708 333 0386
+                <a href={site.phoneHref} className="inline-flex items-center gap-2.5 transition-colors hover:text-paper">
+                  <Phone size={15} className="shrink-0 text-sage-light" aria-hidden="true" />
+                  {site.phone}
                 </a>
               </li>
               <li>
-                <a href="mailto:francolee66@yahoo.com" className="text-muted-foreground hover:text-frauwa-800 transition-colors flex items-center">
-                  <Mail size={16} className="mr-2 text-frauwa-800" />
-                  francolee66@yahoo.com
+                <a href={site.emailHref} className="inline-flex items-center gap-2.5 transition-colors hover:text-paper">
+                  <Mail size={15} className="shrink-0 text-sage-light" aria-hidden="true" />
+                  {site.email}
                 </a>
               </li>
             </ul>
+            <Link
+              to="/#contact"
+              className="mt-6 inline-flex items-center gap-1.5 text-[13px] font-medium text-sage-light transition-colors hover:text-paper"
+            >
+              Request a site visit
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </Link>
           </div>
         </div>
-        
-        {/* Bottom bar */}
-        <div className="border-t border-frauwa-100 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
-          <p className="text-muted-foreground text-sm">
-            © {currentYear} Frauwa Roofs & Interior Decor. All rights reserved.
+
+        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-paper/10 pt-6 md:flex-row md:items-center">
+          <p className="text-[12px] text-paper/45">
+            © {currentYear} Frauwa Roofs &amp; Interior Decor. All rights reserved.
           </p>
-          <div className="flex space-x-6 mt-4 md:mt-0">
-            <Link to="/privacy-policy" onClick={() => window.scrollTo(0, 0)} className="text-muted-foreground hover:text-frauwa-800 transition-colors text-sm">
+          <div className="flex flex-wrap gap-x-6 gap-y-2 text-[12px] text-paper/45">
+            <Link to="/privacy-policy" className="transition-colors hover:text-paper">
               Privacy Policy
             </Link>
-            <Link to="/terms-of-service" onClick={() => window.scrollTo(0, 0)} className="text-muted-foreground hover:text-frauwa-800 transition-colors text-sm">
+            <Link to="/terms-of-service" className="transition-colors hover:text-paper">
               Terms of Service
             </Link>
-            <a href="https://yeminimal.site/" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-frauwa-800 transition-colors text-sm">
+            <a
+              href="https://yeminimal.site/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-paper"
+            >
               designed by Williams Martins
             </a>
           </div>

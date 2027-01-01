@@ -1,72 +1,48 @@
-
-import React, { useEffect } from 'react';
-import { Helmet } from 'react-helmet';
-import Navbar from '../components/Navbar';
-import Hero from '../components/Hero';
-import RoofingServices from '../components/services/RoofingServices';
-import InteriorServices from '../components/services/InteriorServices';
-import ExteriorServices from '../components/services/ExteriorServices';
-import Gallery from '../components/Gallery';
-import Contact from '../components/Contact';
-import Footer from '../components/Footer';
-import CallToAction from '../components/CallToAction';
+import React from "react";
+import { Helmet } from "react-helmet";
+import Navbar from "../components/Navbar";
+import Hero from "../components/Hero";
+import Marquee from "../components/Marquee";
+import Story from "../components/Story";
+import Disciplines from "../components/Disciplines";
+import Process from "../components/Process";
+import Sectors from "../components/Sectors";
+import FeaturedWork from "../components/FeaturedWork";
+import JournalTeaser from "../components/JournalTeaser";
+import Contact from "../components/Contact";
+import Footer from "../components/Footer";
+import { useReveal } from "@/hooks/useReveal";
+import { site } from "@/data/site";
 
 const Index = () => {
-  useEffect(() => {
-    // Add smooth scrolling behavior
-    document.documentElement.classList.add('smooth-scroll');
-    
-    // Handle intersection observation for animation
-    const handleIntersection = (entries: IntersectionObserverEntry[]) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in-view');
-        }
-      });
-    };
-    
-    const observer = new IntersectionObserver(handleIntersection, {
-      threshold: 0.1,
-      rootMargin: '0px 0px -50px 0px'
-    });
-    
-    document.querySelectorAll('.animate-reveal').forEach(el => {
-      observer.observe(el);
-    });
-    
-    return () => {
-      document.documentElement.classList.remove('smooth-scroll');
-      document.querySelectorAll('.animate-reveal').forEach(el => {
-        observer.unobserve(el);
-      });
-    };
-  }, []);
+  useReveal();
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-paper">
       <Helmet>
-        <title>Frauwa Roofs & Interior Decor | Premium Roofing & Interior Solutions</title>
-        <meta name="description" content="Frauwa Roofs & Interior Decor offers premium roofing, interior and exterior décor services across Nigeria. Specializing in aluminum roofing, gerrard roofing, UV marble sheets, and more." />
-        <meta name="keywords" content="roofing Nigeria, interior decor Nigeria, aluminum roofing, gerrard roofing, roof cladding, UV marble sheets, WPC sheets, sintered stones, 3D wall panels, window fabrication, exterior wall claddings, office space design, Nigerian interior designer, premium roofing solutions, Frauwa" />
-        <meta name="author" content="Frauwa Roofs & Interior Decor" />
-        <meta property="og:title" content="Frauwa Roofs & Interior Decor | Premium Roofing & Interior Solutions" />
-        <meta property="og:description" content="Transform your space with premium roofing, interior and exterior décor services from Frauwa. Serving all areas across Nigeria with sophisticated design solutions." />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://frauwa.com" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Frauwa Roofs & Interior Decor | Premium Roofing & Interior Solutions" />
-        <meta name="twitter:description" content="Premium roofing, interior and exterior décor services for residential and commercial buildings across Nigeria." />
-        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5154438827317099" crossOrigin="anonymous"></script>
+        <title>Frauwa Roofs & Interior Decor | Roofing, Interiors &amp; Façades in Nigeria</title>
+        <meta
+          name="description"
+          content="Frauwa designs, fabricates and installs roofing, interior finishes and exterior cladding for homes and commercial buildings across Nigeria."
+        />
+        <link rel="canonical" href={`${site.url}/`} />
+        <link rel="preload" as="image" href="/images/hero-roof.webp" type="image/webp" />
+        <meta property="og:title" content="Frauwa Roofs & Interior Decor | Roofing, Interiors & Façades" />
+        <meta property="og:description" content={site.description} />
+        <meta property="og:url" content={`${site.url}/`} />
+        <meta property="og:image" content={`${site.url}/og-image.jpg`} />
       </Helmet>
-      
+
       <Navbar />
       <main>
         <Hero />
-        <RoofingServices />
-        <InteriorServices />
-        <ExteriorServices />
-        <Gallery />
-        <CallToAction />
+        <Marquee />
+        <Story />
+        <Disciplines />
+        <Process />
+        <Sectors />
+        <FeaturedWork />
+        <JournalTeaser />
         <Contact />
       </main>
       <Footer />
