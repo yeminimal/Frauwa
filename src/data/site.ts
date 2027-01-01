@@ -1,7 +1,8 @@
 export const site = {
   name: "Frauwa Roofs & Interior Decor",
   shortName: "Frauwa",
-  url: "https://frauwa.com",
+  url: "https://www.frauwa.com.ng",
+  ogImage: "/images/og-image.jpg",
   tagline: "Roofs, interiors and façades, built to last.",
   description:
     "Frauwa designs, fabricates and installs roofing, interior finishes and exterior cladding for homes and commercial buildings across Nigeria.",
@@ -336,6 +337,7 @@ export type JournalArticle = {
   title: string;
   excerpt: string;
   image: string;
+  ogImage: string;
   imageAlt: string;
   body: { heading?: string; paragraphs: string[] }[];
 };
@@ -351,6 +353,7 @@ export const journalArticles: JournalArticle[] = [
     excerpt:
       "Rust stains, curling tiles and a louder rainy season tell you more than any inspection report. How to spot roofing wear weeks before it costs you a ceiling.",
     image: "/images/journal-01-roof-wear.webp",
+    ogImage: "/images/og/journal-01-roof-wear.jpg",
     imageAlt: "Close-up of dark stone-coated roof tiles on a newly finished home",
     body: [
       {
@@ -384,6 +387,7 @@ export const journalArticles: JournalArticle[] = [
     excerpt:
       "Both look like stone. Only one shrugs off water, heat and a careless kettle. A straightforward guide to choosing for kitchens, baths and feature walls.",
     image: "/images/journal-02-marble-stone.webp",
+    ogImage: "/images/og/journal-02-marble-stone.jpg",
     imageAlt: "Grid of sintered stone and marble finish samples",
     body: [
       {
@@ -417,6 +421,7 @@ export const journalArticles: JournalArticle[] = [
     excerpt:
       "A tidy opening, a square edge and no cracked render: the case for measured, manual wall cutting on occupied renovation sites.",
     image: "/images/journal-03-wall-cutting.webp",
+    ogImage: "/images/og/journal-03-wall-cutting.jpg",
     imageAlt: "Frauwa technician in safety gear cutting an opening in a wall",
     body: [
       {

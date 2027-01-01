@@ -20,6 +20,7 @@ const PrivacyPolicy = () => {
         />
         <link rel="canonical" href={`${site.url}/privacy-policy`} />
         <meta property="og:url" content={`${site.url}/privacy-policy`} />
+        <meta property="og:image" content={`${site.url}${site.ogImage}`} />
       </Helmet>
 
       <Navbar />

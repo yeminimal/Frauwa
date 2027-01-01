@@ -1,6 +1,6 @@
 # Frauwa Company Website - robots.txt
-# https://frauwa.vercel.app
-# Updated: July 2026
+# https://www.frauwa.com.ng
+# Updated: January 2027
 
 # Allow all crawlers full access by default
 User-agent: *
@@ -93,4 +93,4 @@ Allow: /
 Crawl-delay: 5
 
 # Sitemap location
-Sitemap: https://frauwa.vercel.app/sitemap.xml
+Sitemap: https://www.frauwa.com.ng/sitemap.xml

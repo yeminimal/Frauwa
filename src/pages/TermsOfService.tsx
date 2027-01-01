@@ -20,6 +20,7 @@ const TermsOfService = () => {
         />
         <link rel="canonical" href={`${site.url}/terms-of-service`} />
         <meta property="og:url" content={`${site.url}/terms-of-service`} />
+        <meta property="og:image" content={`${site.url}${site.ogImage}`} />
       </Helmet>
 
       <Navbar />

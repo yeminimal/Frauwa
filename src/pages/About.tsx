@@ -45,7 +45,7 @@ const About = () => {
           content="A Nigerian roofing and finishes contractor built on craftsmanship, premium materials and clear communication."
         />
         <meta property="og:url" content={`${site.url}/about`} />
-        <meta property="og:image" content={`${site.url}/og-image.jpg`} />
+        <meta property="og:image" content={`${site.url}${site.ogImage}`} />
       </Helmet>
 
       <Navbar />

@@ -32,7 +32,7 @@ const Projects = () => {
           content="A selection of roofing, interior and exterior projects delivered across Nigeria."
         />
         <meta property="og:url" content={`${site.url}/projects`} />
-        <meta property="og:image" content={`${site.url}/og-image.jpg`} />
+        <meta property="og:image" content={`${site.url}${site.ogImage}`} />
       </Helmet>
 
       <Navbar />

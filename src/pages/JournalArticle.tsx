@@ -45,12 +45,12 @@ const JournalArticle = () => {
         <meta property="og:title" content={article.title} />
         <meta property="og:description" content={article.excerpt} />
         <meta property="og:url" content={pageUrl} />
-        <meta property="og:image" content={`${site.url}${article.image}`} />
+        <meta property="og:image" content={`${site.url}${article.ogImage}`} />
         <meta property="article:published_time" content={article.dateISO} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={article.title} />
         <meta name="twitter:description" content={article.excerpt} />
-        <meta name="twitter:image" content={`${site.url}${article.image}`} />
+        <meta name="twitter:image" content={`${site.url}${article.ogImage}`} />
       </Helmet>
 
       <Navbar />

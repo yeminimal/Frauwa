@@ -30,7 +30,7 @@ const Index = () => {
         <meta property="og:title" content="Frauwa Roofs & Interior Decor | Roofing, Interiors & Façades" />
         <meta property="og:description" content={site.description} />
         <meta property="og:url" content={`${site.url}/`} />
-        <meta property="og:image" content={`${site.url}/og-image.jpg`} />
+        <meta property="og:image" content={`${site.url}${site.ogImage}`} />
       </Helmet>
 
       <Navbar />

@@ -27,7 +27,7 @@ const Journal = () => {
           content="Practical notes from the roof and the workshop."
         />
         <meta property="og:url" content={`${site.url}/journal`} />
-        <meta property="og:image" content={`${site.url}/og-image.jpg`} />
+        <meta property="og:image" content={`${site.url}${site.ogImage}`} />
       </Helmet>
 
       <Navbar />
