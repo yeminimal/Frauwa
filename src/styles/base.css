@@ -1,6 +1,3 @@
-
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -75,7 +72,7 @@
     --border: 152 30% 15%;
     --input: 152 30% 15%;
     --ring: 152 78% 40%;
-    
+
     --sidebar-background: 152 60% 7%;
     --sidebar-foreground: 152 10% 70%;
     --sidebar-primary: 152 78% 18%;
@@ -92,15 +89,44 @@
     @apply border-border;
   }
 
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "ss01" on, "cv11" on;
+    text-rendering: optimizeLegibility;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-display tracking-tightest;
+    @apply font-display;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
   }
 
-  p, span, a, li, input, textarea {
-    @apply tracking-tighter;
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: #88A176;
+    color: #0B2E1D;
+  }
+
+  :focus-visible {
+    outline: 2px solid #88A176;
+    outline-offset: 3px;
+  }
+
+  img {
+    max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }

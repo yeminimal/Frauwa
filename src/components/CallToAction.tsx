@@ -1,33 +1,30 @@
-
-import React from 'react';
-import { Button } from "@/components/ui/button";
-import { Phone } from 'lucide-react';
+import React from "react";
+import { site } from "@/data/site";
+import ActionLink from "./common/ActionLink";
 
 const CallToAction = () => {
-  const scrollToContact = () => {
-    const contactSection = document.getElementById('contact');
-    if (contactSection) {
-      contactSection.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-  
   return (
-    <section className="py-20 bg-frauwa-800 relative overflow-hidden">
-      <div className="container mx-auto px-6 md:px-8 relative z-10">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl md:text-5xl font-display tracking-tightest text-white mb-6">
-            Masterfully Crafted Interiors & Exteriors
+    <section className="border-t border-paper/10 bg-ink py-20 text-paper md:py-24">
+      <div className="container-page grid gap-10 md:grid-cols-12 md:items-end">
+        <div className="md:col-span-7">
+          <p className="eyebrow text-sage-light">Start a project</p>
+          <h2 className="headline mt-6 text-[clamp(2.2rem,4.6vw,3.8rem)] text-paper">
+            {"Let's get your building weather-ready."}
           </h2>
-          <p className="text-white/80 text-lg mb-10 max-w-2xl mx-auto">
-            Ready to transform your space? Contact Frauwa Roofs & Interior Decor today for a consultation and experience the difference quality craftsmanship makes.
+        </div>
+        <div className="md:col-span-5">
+          <p className="text-[16px] leading-relaxed text-paper/65">
+            Tell us the building, the finish and when it needs to be ready. We&apos;ll reply within
+            one working day.
           </p>
-          <Button 
-            className="bg-white text-frauwa-800 hover:bg-white/90 rounded-full px-8 py-6 button-hover-effect group"
-            onClick={scrollToContact}
-          >
-            <Phone className="mr-2 h-5 w-5 group-hover:rotate-12 transition-transform" />
-            Get in Touch
-          </Button>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <ActionLink to="/#contact" variant="solid">
+              Talk to an engineer
+            </ActionLink>
+            <ActionLink to={site.whatsappHref} variant="outline">
+              WhatsApp us
+            </ActionLink>
+          </div>
         </div>
       </div>
     </section>

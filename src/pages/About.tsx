@@ -1,171 +1,225 @@
-import React, { useEffect } from 'react';
-import { Helmet } from 'react-helmet';
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
-import CallToAction from '../components/CallToAction';
-import { Phone, Mail, Award, Shield, Clock, Users } from 'lucide-react';
+import React from "react";
+import { Helmet } from "react-helmet";
+import { Link } from "react-router-dom";
+import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
+import PageHeader from "../components/PageHeader";
+import CallToAction from "../components/CallToAction";
+import ActionLink from "../components/common/ActionLink";
+import { useReveal } from "@/hooks/useReveal";
+import { site, stats, statsFootnote, values } from "@/data/site";
+
+const principles = [
+  {
+    title: "Measurement first",
+    description:
+      "Nothing is ordered until a site visit has confirmed sizes, levels and fixing points. Fabrication follows the tape, not a guess.",
+  },
+  {
+    title: "Samples on site",
+    description:
+      "We bring real marble, stone, WPC and roofing samples to you, so the finish is chosen in your light — not a showroom lamp.",
+  },
+  {
+    title: "Aftercare in writing",
+    description:
+      "Every handover includes care notes and a direct line to the crew that did the work, long after the final invoice.",
+  },
+];
 
 const About = () => {
-  useEffect(() => {
-    // Add smooth scrolling behavior
-    document.documentElement.classList.add('smooth-scroll');
-    
-    // Handle intersection observation for animation
-    const handleIntersection = (entries: IntersectionObserverEntry[]) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in-view');
-        }
-      });
-    };
-    
-    const observer = new IntersectionObserver(handleIntersection, {
-      threshold: 0.1,
-      rootMargin: '0px 0px -50px 0px'
-    });
-    
-    document.querySelectorAll('.animate-reveal').forEach(el => {
-      observer.observe(el);
-    });
-    
-    return () => {
-      document.documentElement.classList.remove('smooth-scroll');
-      document.querySelectorAll('.animate-reveal').forEach(el => {
-        observer.unobserve(el);
-      });
-    };
-  }, []);
-
-  // Values data
-  const values = [
-    {
-      icon: <Award className="h-8 w-8 text-frauwa-800" />,
-      title: "Excellence",
-      description: "We strive for excellence in every aspect of our work, from material selection to final installation."
-    },
-    {
-      icon: <Shield className="h-8 w-8 text-frauwa-800" />,
-      title: "Quality",
-      description: "We use only premium materials and proven techniques to ensure lasting quality in all our projects."
-    },
-    {
-      icon: <Clock className="h-8 w-8 text-frauwa-800" />,
-      title: "Timeliness",
-      description: "We respect your timeline and work diligently to complete projects on schedule without compromising quality."
-    },
-    {
-      icon: <Users className="h-8 w-8 text-frauwa-800" />,
-      title: "Client Focus",
-      description: "We listen closely to your needs and preferences, ensuring the final result exceeds your expectations."
-    }
-  ];
+  useReveal();
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-paper">
       <Helmet>
-        <title>About Us | Frauwa Roofs & Interior Decor</title>
-        <meta name="description" content="Learn more about Frauwa Roofs & Interior Decor, our mission, values, and commitment to excellence in roofing and interior design across Nigeria." />
-        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5154438827317099" crossOrigin="anonymous"></script>
+        <title>About Us | Frauwa Roofs &amp; Interior Decor</title>
+        <meta
+          name="description"
+          content="Learn more about Frauwa Roofs & Interior Decor — our story, values and commitment to premium roofing, interiors and façades across Nigeria."
+        />
+        <link rel="canonical" href={`${site.url}/about`} />
+        <meta property="og:title" content="About Frauwa Roofs & Interior Decor" />
+        <meta
+          property="og:description"
+          content="A Nigerian roofing and finishes contractor built on craftsmanship, premium materials and clear communication."
+        />
+        <meta property="og:url" content={`${site.url}/about`} />
+        <meta property="og:image" content={`${site.url}${site.ogImage}`} />
       </Helmet>
-      
+
       <Navbar />
       <main>
-        {/* Page Header */}
-        <section className="pt-40 pb-20 bg-frauwa-50">
-          <div className="container mx-auto px-6 md:px-8">
-            <div className="text-center max-w-3xl mx-auto">
-              <span className="inline-block px-4 py-1.5 bg-frauwa-100 text-frauwa-800 rounded-full text-sm font-medium mb-5 animate-reveal">
-                Our Story
-              </span>
-              <h1 className="text-4xl md:text-6xl font-display tracking-tightest animate-reveal text-frauwa-800" style={{ transitionDelay: '100ms' }}>
-                About Frauwa
-              </h1>
-              <p className="mt-6 text-lg text-muted-foreground animate-reveal" style={{ transitionDelay: '200ms' }}>
-                Premium roofing and décor solutions delivered with craftsmanship and attention to detail.
-              </p>
-            </div>
-          </div>
-        </section>
-        
-        {/* About Content */}
-        <section className="py-24">
-          <div className="container mx-auto px-6 md:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-              <div className="order-2 lg:order-1 animate-reveal">
-                <span className="inline-block px-4 py-1.5 bg-frauwa-100 text-frauwa-800 rounded-full text-sm font-medium mb-5">
-                  Our Mission
-                </span>
-                <h2 className="text-3xl md:text-4xl font-display tracking-tightest text-frauwa-800 mb-6">
-                  Transforming Spaces with Elegance & Durability
-                </h2>
-                <p className="text-muted-foreground mb-6">
-                  At Frauwa Roofs & Interior Decor, we are committed to transforming residential and commercial spaces across Nigeria through premium roofing solutions and sophisticated interior and exterior décor services.
+        <PageHeader
+          eyebrow="About Frauwa"
+          meta="Roofing · Interiors · Façades"
+          title={
+            <>
+              We build the parts people touch — and the weather hits.
+            </>
+          }
+          description="Frauwa Roofs & Interior Decor is a Nigerian roofing and finishes contractor serving homeowners, developers and businesses nationwide."
+        />
+
+        <section className="bg-paper py-24 md:py-32">
+          <div className="container-page">
+            <div className="grid gap-8 md:grid-cols-12">
+              <div className="md:col-span-3">
+                <p className="eyebrow text-ink/55">Our story</p>
+              </div>
+              <div className="md:col-span-9">
+                <p className="animate-reveal max-w-[26ch] text-[clamp(1.8rem,3.8vw,3.3rem)] font-normal leading-[1.08] tracking-[-0.038em] text-ink">
+                  Frauwa started with a simple frustration: finishes that look good on day one and
+                  fail by the first rainy season.
                 </p>
-                <p className="text-muted-foreground mb-6">
-                  Founded on the principles of quality craftsmanship, innovative design, and client satisfaction, we have established ourselves as a trusted name in the industry, delivering projects that combine aesthetic appeal with functional excellence.
-                </p>
-                <p className="text-muted-foreground mb-6">
-                  Our team of skilled professionals brings extensive expertise in aluminum roofing, Gerrard roofing, interior décor elements like UV marble sheets and 3D wall panels, and exterior features including window fabrication and wall claddings.
-                </p>
-                
-                <div className="mt-8 space-y-4">
-                  <div className="flex items-center">
-                    <div className="h-10 w-10 rounded-full bg-frauwa-100 flex items-center justify-center flex-shrink-0 mr-4">
-                      <Phone size={18} className="text-frauwa-800" />
-                    </div>
-                    <div>
-                      <a href="https://wa.me/+2347083330386" className="text-frauwa-800 hover:underline">
-                        +234 708 333 0386 (WhatsApp)
-                      </a>
-                    </div>
-                  </div>
-                  <div className="flex items-center">
-                    <div className="h-10 w-10 rounded-full bg-frauwa-100 flex items-center justify-center flex-shrink-0 mr-4">
-                      <Mail size={18} className="text-frauwa-800" />
-                    </div>
-                    <div>
-                      <a href="mailto:francolee66@yahoo.com" className="text-frauwa-800 hover:underline">
-                        francolee66@yahoo.com
-                      </a>
-                    </div>
-                  </div>
+                <div className="mt-10 grid max-w-3xl gap-5 text-[16.5px] leading-relaxed text-ink/65">
+                  <p>
+                    From a single feature wall to a full exterior rebuild, we plan, fabricate and
+                    install aluminum and Gerrard stone-coated roofing, wall finishes, windows,
+                    railings, cladding and partition systems — one crew accountable from first
+                    measurement to final handover.
+                  </p>
+                  <p>
+                    Much of our work happens on occupied homes, offices and live commercial sites.
+                    So we plan in phases, protect what is already finished, and hand back clean
+                    spaces each day. You see and touch the materials before anything is ordered, and
+                    the scope, timeline and cost are agreed in writing before work starts.
+                  </p>
+                </div>
+                <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-[14.5px]">
+                  <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer" className="text-ink underline decoration-sage decoration-2 underline-offset-4">
+                    WhatsApp {site.whatsapp}
+                  </a>
+                  <a href={site.emailHref} className="text-ink underline decoration-sage decoration-2 underline-offset-4">
+                    {site.email}
+                  </a>
                 </div>
               </div>
             </div>
-          </div>
-        </section>
-        
-        {/* Values */}
-        <section className="py-24 bg-frauwa-50">
-          <div className="container mx-auto px-6 md:px-8">
-            <div className="text-center max-w-3xl mx-auto mb-16">
-              <span className="inline-block px-4 py-1.5 bg-frauwa-100 text-frauwa-800 rounded-full text-sm font-medium mb-5 animate-reveal">
-                Our Values
-              </span>
-              <h2 className="text-3xl md:text-5xl font-display tracking-tightest animate-reveal text-frauwa-800" style={{ transitionDelay: '100ms' }}>
-                What Defines Us
-              </h2>
-              <p className="mt-6 text-lg text-muted-foreground animate-reveal" style={{ transitionDelay: '200ms' }}>
-                These core principles guide our approach to every project and client relationship.
-              </p>
+
+            <div className="mt-16 grid gap-6 md:mt-20 md:grid-cols-2">
+              <figure className="animate-reveal">
+                <div className="overflow-hidden rounded-[4px] bg-frauwa-100">
+                  <img
+                    src="/images/about-interior.webp"
+                    alt="Living room with a sculpted 3D feature wall finished by Frauwa"
+                    width={1000}
+                    height={750}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-[4/3] w-full object-cover"
+                  />
+                </div>
+                <figcaption className="mt-3 flex justify-between font-mono text-[10.5px] uppercase tracking-label text-ink/45">
+                  <span>Interior finishes</span>
+                  <span>01 / 02</span>
+                </figcaption>
+              </figure>
+              <figure className="animate-reveal" style={{ transitionDelay: "120ms" }}>
+                <div className="overflow-hidden rounded-[4px] bg-frauwa-100">
+                  <img
+                    src="/images/about-site.webp"
+                    alt="Stone-coated roof and new gutter on a house under renovation"
+                    width={1000}
+                    height={750}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-[4/3] w-full object-cover"
+                  />
+                </div>
+                <figcaption className="mt-3 flex justify-between font-mono text-[10.5px] uppercase tracking-label text-ink/45">
+                  <span>Roofing &amp; renovation</span>
+                  <span>02 / 02</span>
+                </figcaption>
+              </figure>
             </div>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {values.map((value, index) => (
-                <div 
-                  key={index} 
-                  className="bg-white rounded-lg p-8 shadow-card animate-reveal hover:shadow-lg transition-shadow duration-300"
-                  style={{ transitionDelay: `${index * 100}ms` }}
-                >
-                  <div className="mb-6">{value.icon}</div>
-                  <h3 className="text-xl font-semibold text-frauwa-800 mb-4">{value.title}</h3>
-                  <p className="text-muted-foreground">{value.description}</p>
+
+            <div className="mt-16 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-ink/15 pt-8 md:mt-20 md:grid-cols-4 md:gap-8">
+              {stats.map((stat) => (
+                <div key={stat.label}>
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-[clamp(2.4rem,4.6vw,4rem)] font-normal leading-none tracking-[-0.045em] text-ink">
+                      {stat.value}
+                    </span>
+                    {stat.unit && <span className="font-mono text-[12px] text-sage-deep">{stat.unit}</span>}
+                  </div>
+                  <p className="mt-3 max-w-[20ch] text-[13.5px] leading-snug text-ink/55">{stat.label}</p>
                 </div>
               ))}
             </div>
+            <p className="mt-8 font-mono text-[10.5px] uppercase tracking-label text-ink/40">{statsFootnote}</p>
           </div>
         </section>
-        
+
+        <section className="bg-ink py-24 text-paper md:py-32">
+          <div className="container-page">
+            <div className="grid gap-6 md:grid-cols-12 md:items-end">
+              <p className="eyebrow text-sage-light md:col-span-3">What defines us</p>
+              <h2 className="headline text-[clamp(2.2rem,4.6vw,4rem)] text-paper md:col-span-9">
+                {"Four things we won't compromise."}
+              </h2>
+            </div>
+
+            <ol className="mt-14 grid gap-x-14 md:grid-cols-2">
+              {values.map((value) => (
+                <li key={value.number} className="grid grid-cols-[2.5rem_1fr] gap-4 border-t border-paper/15 py-7">
+                  <span className="pt-1.5 font-mono text-[11px] tracking-label text-sage-light">{value.number}</span>
+                  <div>
+                    <h3 className="text-[24px] font-normal text-paper">{value.title}</h3>
+                    <p className="mt-2.5 max-w-[46ch] text-[15px] leading-relaxed text-paper/60">
+                      {value.description}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section className="bg-cream py-24 md:py-32">
+          <div className="container-page grid gap-12 md:grid-cols-12">
+            <div className="md:col-span-5">
+              <p className="eyebrow text-ink/55">How we work</p>
+              <h2 className="headline mt-6 text-[clamp(2.1rem,4.2vw,3.6rem)] text-ink">
+                One crew, one accountable point of contact.
+              </h2>
+              <p className="mt-6 max-w-md text-[16.5px] leading-relaxed text-ink/60">
+                From the first site visit to the last snag, you deal with the people doing the work.
+                That is how finishes stay consistent and timelines stay honest.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <ActionLink to="/#services" variant="ink">
+                  What we do
+                </ActionLink>
+                <Link
+                  to="/projects"
+                  className="inline-flex h-12 items-center rounded-full border border-ink/20 px-6 text-[14px] font-medium text-ink transition-colors hover:border-ink/60"
+                >
+                  View projects
+                </Link>
+              </div>
+            </div>
+            <ul className="md:col-span-7">
+              {principles.map((principle, index) => (
+                <li
+                  key={principle.title}
+                  className="grid grid-cols-[2.5rem_1fr] gap-4 border-t border-ink/15 py-6 last:border-b last:border-ink/15"
+                >
+                  <span className="pt-1.5 font-mono text-[11px] tracking-label text-sage-deep">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <h3 className="text-[22px] font-normal text-ink">{principle.title}</h3>
+                    <p className="mt-2 max-w-[52ch] text-[15px] leading-relaxed text-ink/60">
+                      {principle.description}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
         <CallToAction />
       </main>
       <Footer />

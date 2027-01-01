@@ -1,58 +1,70 @@
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1400px] px-6 md:px-10;
+  }
 
-/* Image Gallery */
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  grid-gap: 20px;
+  .eyebrow {
+    @apply inline-flex items-center gap-2.5 font-mono text-[11px] font-medium uppercase leading-none tracking-label;
+  }
+
+  .eyebrow::before {
+    content: "";
+    @apply h-1.5 w-1.5 shrink-0 rounded-full bg-sage;
+  }
+
+  .headline {
+    @apply font-display font-normal;
+    letter-spacing: -0.038em;
+    line-height: 0.98;
+  }
+
+  .prose-editorial {
+    @apply text-[17px] leading-[1.7] text-foreground/80;
+  }
+
+  .prose-editorial h2 {
+    @apply mt-12 mb-4 font-display text-2xl font-medium text-ink md:text-3xl;
+    letter-spacing: -0.03em;
+  }
+
+  .prose-editorial p {
+    @apply mb-5 max-w-[68ch];
+  }
+
+  .prose-editorial ul {
+    @apply mb-6 max-w-[68ch] list-disc space-y-2 pl-5 marker:text-sage;
+  }
+
+  .prose-editorial a {
+    @apply text-ink underline decoration-sage decoration-2 underline-offset-4 hover:text-sage-deep;
+  }
 }
 
-.gallery-item {
-  position: relative;
-  overflow: hidden;
-  border-radius: 8px;
+/* Radix select inside the contact form */
+.radix-select-content {
+  z-index: 9999 !important;
+  width: var(--radix-select-trigger-width);
+  min-width: 240px;
+  max-height: 300px;
+  overflow-y: auto;
+  background-color: #ffffff !important;
+  border-radius: 10px;
+  box-shadow: 0 18px 40px rgba(11, 46, 29, 0.16);
+  border: 1px solid #d1dfca;
+}
+
+.radix-select-content [role="option"] {
+  padding: 9px 12px;
+  font-size: 14px;
+  color: #0b2e1d;
   cursor: pointer;
 }
 
-.gallery-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s ease;
+.radix-select-content [role="option"][data-highlighted] {
+  background-color: #e8efe4;
+  color: #0d4d33;
 }
 
-.gallery-item:hover .gallery-image {
-  transform: scale(1.05);
-}
-
-/* Fix for select dropdown positioning and visibility */
-.radix-select-content {
-  max-height: 300px;
-  overflow-y: auto !important;
-  z-index: 9999 !important;
-  background-color: white !important;
-  border-radius: 8px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  position: fixed !important;
-  width: 100% !important;
-  margin-top: 5px !important;
-  animation: none !important;
-  transform: none !important;
-}
-
-/* Make sure dropdown items are clearly visible and selectable */
-.radix-select-content .radix-select-item {
-  padding: 10px !important;
-  cursor: pointer !important;
-}
-
-/* Ensure the parent container doesn't restrict the dropdown */
-.form-container {
-  position: relative;
-  z-index: 50;
-}
-
-/* Prevent body scrolling when dropdown is open */
 body.dropdown-open {
   overflow: hidden;
 }

@@ -1,16 +1,15 @@
-
-import React from 'react';
-import { Check } from 'lucide-react';
+import React from "react";
+import { Check } from "lucide-react";
 
 const FormSuccessMessage = () => {
   return (
-    <div className="text-center py-6">
-      <div className="mx-auto w-16 h-16 bg-brand-light rounded-full flex items-center justify-center mb-4">
-        <Check className="text-brand-primary" size={32} />
+    <div className="py-10 text-center">
+      <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-frauwa-100">
+        <Check className="text-sage-deep" size={26} aria-hidden="true" />
       </div>
-      <h3 className="text-xl font-semibold mb-2 text-brand-primary">Thank You!</h3>
-      <p className="text-muted-foreground">
-        Your message has been sent successfully. We'll get back to you shortly.
+      <h3 className="text-[22px] font-normal text-ink">Thank you</h3>
+      <p className="mx-auto mt-2 max-w-sm text-[14.5px] leading-relaxed text-ink/60">
+        Your message is ready. We&apos;ve opened WhatsApp so you can send it straight to the team.
       </p>
     </div>
   );

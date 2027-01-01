@@ -1,192 +1,129 @@
-
-import React, { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
+import React, { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
-import { WhatsappIcon } from './icons';
-import Logo from './Logo';
+import { cn } from "@/lib/utils";
+import { navLinks, site } from "@/data/site";
+import Logo from "./Logo";
+import ActionLink from "./common/ActionLink";
+import { WhatsappIcon } from "./icons";
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
+    const handleScroll = () => setIsScrolled(window.scrollY > 24);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Function to handle section scrolling or page navigation
-  const handleNavigation = (e: React.MouseEvent<HTMLAnchorElement>, sectionId: string) => {
-    e.preventDefault();
-    
-    if (location.pathname === '/') {
-      // If we're on the home page, scroll to section
-      const section = document.getElementById(sectionId);
-      if (section) {
-        section.scrollIntoView({ behavior: 'smooth' });
-        if (isMobileMenuOpen) setIsMobileMenuOpen(false);
-      }
-    } else {
-      // If on another page, navigate to home with the hash
-      window.location.href = `/#${sectionId}`;
-    }
-  };
+  useEffect(() => {
+    setIsMenuOpen(false);
+  }, [location.pathname, location.hash]);
 
-  const scrollToContact = () => {
-    if (location.pathname === '/') {
-      const contactSection = document.getElementById('contact');
-      if (contactSection) {
-        contactSection.scrollIntoView({ behavior: 'smooth' });
-        if (isMobileMenuOpen) setIsMobileMenuOpen(false);
-      }
-    } else {
-      window.location.href = '/#contact';
-    }
-  };
+  useEffect(() => {
+    document.body.style.overflow = isMenuOpen ? "hidden" : "";
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsMenuOpen(false);
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKey);
+    };
+  }, [isMenuOpen]);
 
   return (
-    <header 
+    <>
+    <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out-quint py-4 px-4 sm:px-6 md:px-8",
-        isScrolled ? "bg-white/80 backdrop-blur-md shadow-smooth" : "bg-transparent"
+        "fixed inset-x-0 top-0 z-50 transition-all duration-300",
+        isMenuOpen
+          ? "border-b border-paper/10 bg-ink"
+          : isScrolled
+            ? "border-b border-paper/10 bg-ink/90 backdrop-blur-md"
+            : "border-b border-transparent bg-gradient-to-b from-ink/70 via-ink/25 to-transparent"
       )}
     >
-      <div className="container max-w-7xl mx-auto">
-        <div className="flex items-center justify-between">
-          {/* Logo */}
-          <Logo variant={!isScrolled && location.pathname === '/' ? 'white' : 'default'} />
-          
-          {/* Desktop Menu */}
-          <nav className="hidden md:flex items-center space-x-8">
-            <a 
-              href="#roofing" 
-              onClick={(e) => handleNavigation(e, 'roofing')}
-              className={`${!isScrolled && location.pathname === '/' ? 'text-white/80 hover:text-white' : 'text-frauwa-800/80 hover:text-frauwa-800'} transition-colors font-medium text-sm hover:scale-105 duration-200`}
+      <div className="container-page flex h-[76px] items-center justify-between gap-6">
+        <Logo />
+
+        <nav aria-label="Primary" className="hidden items-center gap-8 lg:flex">
+          {navLinks.map((link) => (
+            <Link
+              key={link.to}
+              to={link.to}
+              className="text-[14px] font-normal text-paper/80 transition-colors hover:text-paper"
             >
-              Roofing
-            </a>
-            <a 
-              href="#interior" 
-              onClick={(e) => handleNavigation(e, 'interior')}
-              className={`${!isScrolled && location.pathname === '/' ? 'text-white/80 hover:text-white' : 'text-frauwa-800/80 hover:text-frauwa-800'} transition-colors font-medium text-sm hover:scale-105 duration-200`}
-            >
-              Interior
-            </a>
-            <a 
-              href="#exterior" 
-              onClick={(e) => handleNavigation(e, 'exterior')}
-              className={`${!isScrolled && location.pathname === '/' ? 'text-white/80 hover:text-white' : 'text-frauwa-800/80 hover:text-frauwa-800'} transition-colors font-medium text-sm hover:scale-105 duration-200`}
-            >
-              Exterior
-            </a>
-            <Link 
-              to="/projects" 
-              className={`${!isScrolled && location.pathname === '/' ? 'text-white/80 hover:text-white' : 'text-frauwa-800/80 hover:text-frauwa-800'} transition-colors font-medium text-sm hover:scale-105 duration-200`}
-            >
-              Projects
+              {link.label}
             </Link>
-            <a 
-              href="#contact" 
-              onClick={(e) => handleNavigation(e, 'contact')}
-              className={`${!isScrolled && location.pathname === '/' ? 'text-white/80 hover:text-white' : 'text-frauwa-800/80 hover:text-frauwa-800'} transition-colors font-medium text-sm hover:scale-105 duration-200`}
-            >
-              Contact
-            </a>
-          </nav>
-          
-          {/* CTA Button */}
-          <div className="hidden md:block">
-            <Button 
-              variant={!isScrolled && location.pathname === '/' ? "outline" : "default"} 
-              className={`${!isScrolled && location.pathname === '/' ? 'bg-white text-frauwa-800 border-white hover:bg-white/90' : 'bg-frauwa-800 hover:bg-frauwa-900 text-white'} rounded-full px-6 button-hover-effect group`}
-              onClick={scrollToContact}
-            >
-              <WhatsappIcon className={`mr-2 h-4 w-4 ${!isScrolled && location.pathname === '/' ? 'text-frauwa-800' : 'text-white'} group-hover:scale-110 transition-transform`} />
-              Chat with Us
-            </Button>
-          </div>
-          
-          {/* Mobile Menu Button */}
-          <button 
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className={`md:hidden p-2 ${!isScrolled && location.pathname === '/' ? 'text-white hover:bg-white/10' : 'text-frauwa-800 hover:bg-frauwa-100'} rounded-full transition-colors`}
-            aria-label="Toggle menu"
-          >
-            {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
+          ))}
+        </nav>
+
+        <div className="hidden lg:block">
+          <ActionLink to="/#contact" variant="solid">
+            Talk to an engineer
+          </ActionLink>
         </div>
+
+        <button
+          type="button"
+          onClick={() => setIsMenuOpen((open) => !open)}
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-paper/25 text-paper transition-colors hover:bg-paper/10 lg:hidden"
+          aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isMenuOpen}
+          aria-controls="mobile-menu"
+        >
+          {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
+        </button>
       </div>
-      
-      {/* Mobile Menu Overlay - Always white background regardless of scroll position */}
-      {isMobileMenuOpen && (
-        <div className="fixed inset-0 z-40 bg-white flex flex-col pt-20 pb-6 px-6 md:hidden animate-fade-in">
-          {/* Close button at the top */}
-          <button 
-            onClick={() => setIsMobileMenuOpen(false)}
-            className="absolute top-4 right-4 p-2 text-foreground hover:bg-frauwa-100 rounded-full transition-colors"
-            aria-label="Close menu"
-          >
-            <X size={24} />
-          </button>
-          
-          <nav className="flex flex-col space-y-6 mt-8">
-            <a 
-              href="#roofing" 
-              onClick={(e) => handleNavigation(e, 'roofing')}
-              className="text-frauwa-800 font-medium text-lg transition-colors hover:text-frauwa-600"
-            >
-              Roofing
-            </a>
-            <a 
-              href="#interior" 
-              onClick={(e) => handleNavigation(e, 'interior')}
-              className="text-frauwa-800 font-medium text-lg transition-colors hover:text-frauwa-600"
-            >
-              Interior
-            </a>
-            <a 
-              href="#exterior" 
-              onClick={(e) => handleNavigation(e, 'exterior')}
-              className="text-frauwa-800 font-medium text-lg transition-colors hover:text-frauwa-600"
-            >
-              Exterior
-            </a>
-            <Link 
-              to="/projects" 
-              className="text-frauwa-800 font-medium text-lg transition-colors hover:text-frauwa-600"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              Projects
-            </Link>
-            <a 
-              href="#contact" 
-              onClick={(e) => handleNavigation(e, 'contact')}
-              className="text-frauwa-800 font-medium text-lg transition-colors hover:text-frauwa-600"
-            >
-              Contact
-            </a>
+
+    </header>
+
+      {isMenuOpen && (
+        <div
+          id="mobile-menu"
+          className="fixed inset-x-0 bottom-0 top-[76px] z-40 flex flex-col overflow-y-auto bg-ink px-6 pb-10 pt-8 lg:hidden"
+        >
+          <nav aria-label="Mobile" className="flex flex-col">
+            {navLinks.map((link, index) => (
+              <Link
+                key={link.to}
+                to={link.to}
+                onClick={() => setIsMenuOpen(false)}
+                className="flex items-baseline justify-between border-b border-paper/10 py-5 text-[32px] font-normal tracking-[-0.03em] text-paper"
+              >
+                {link.label}
+                <span className="font-mono text-[11px] tracking-label text-paper/40">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+              </Link>
+            ))}
           </nav>
-          <div className="mt-auto">
-            <Button 
-              variant="default" 
-              className="w-full bg-frauwa-800 hover:bg-frauwa-900 text-white rounded-full button-hover-effect group"
-              onClick={scrollToContact}
+
+          <div className="mt-8 flex flex-col gap-3">
+            <ActionLink to="/#contact" variant="solid" className="w-full justify-between" onClick={() => setIsMenuOpen(false)}>
+              Talk to an engineer
+            </ActionLink>
+            <a
+              href={site.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-paper/30 text-[14px] font-medium text-paper"
             >
-              <WhatsappIcon className="mr-2 h-4 w-4 text-white group-hover:scale-110 transition-transform" />
-              Chat with Us
-            </Button>
+              <WhatsappIcon size={16} />
+              WhatsApp {site.whatsapp}
+            </a>
           </div>
+
+          <p className="mt-auto pt-10 font-mono text-[11px] uppercase tracking-label text-paper/40">
+            {site.area}
+          </p>
         </div>
       )}
-    </header>
+    </>
   );
 };
 

@@ -1,16 +1,15 @@
-
-import React, { useEffect } from 'react';
+import React, { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { 
+import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { ContactFormData } from '@/hooks/useContactForm';
+import { ContactFormData } from "@/hooks/useContactForm";
 
 interface ContactFormFieldsProps {
   formData: ContactFormData;
@@ -20,48 +19,42 @@ interface ContactFormFieldsProps {
   handleSubmit: (e: React.FormEvent) => void;
 }
 
+const fieldClass =
+  "h-11 rounded-lg border-ink/15 bg-white px-3.5 text-[15px] text-ink placeholder:text-ink/35 focus-visible:ring-2 focus-visible:ring-sage focus-visible:ring-offset-0";
+
+const labelClass = "mb-2 block text-[12.5px] font-medium text-ink/70";
+
 const ContactFormFields = ({
   formData,
   isSubmitting,
   handleChange,
   handleSelectChange,
-  handleSubmit
+  handleSubmit,
 }: ContactFormFieldsProps) => {
-  
-  // Handle body scroll lock when dropdown is open
   useEffect(() => {
-    const handleSelectOpen = (event: CustomEvent) => {
-      // Add class to body when select is opened
-      document.body.classList.add('dropdown-open');
+    const handleSelectOpen = () => {
+      document.body.classList.add("dropdown-open");
     };
-    
-    const handleSelectClose = (event: CustomEvent) => {
-      // Remove class from body when select is closed
-      document.body.classList.remove('dropdown-open');
+
+    const handleSelectClose = () => {
+      document.body.classList.remove("dropdown-open");
     };
-    
-    // Add event listeners for select open/close events
-    document.addEventListener('selectOpen', handleSelectOpen as EventListener);
-    document.addEventListener('selectClose', handleSelectClose as EventListener);
-    
+
+    document.addEventListener("selectOpen", handleSelectOpen);
+    document.addEventListener("selectClose", handleSelectClose);
+
     return () => {
-      // Clean up event listeners
-      document.removeEventListener('selectOpen', handleSelectOpen as EventListener);
-      document.removeEventListener('selectClose', handleSelectClose as EventListener);
-      // Ensure body class is removed when component unmounts
-      document.body.classList.remove('dropdown-open');
+      document.removeEventListener("selectOpen", handleSelectOpen);
+      document.removeEventListener("selectClose", handleSelectClose);
+      document.body.classList.remove("dropdown-open");
     };
   }, []);
-  
+
   return (
-    <form 
-      id="contactForm" 
-      onSubmit={handleSubmit} 
-      className="space-y-5"
-    >
+    <form id="contactForm" onSubmit={handleSubmit} className="space-y-5">
       <div>
-        <label htmlFor="name" className="block text-sm font-medium mb-1 text-frauwa-800">
-          Full Name
+        <label htmlFor="name" className={labelClass}>
+          Full name
         </label>
         <Input
           id="name"
@@ -70,14 +63,14 @@ const ContactFormFields = ({
           value={formData.name}
           onChange={handleChange}
           required
-          className="border-frauwa-200 focus:border-frauwa-800"
+          className={fieldClass}
         />
       </div>
-      
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         <div>
-          <label htmlFor="email" className="block text-sm font-medium mb-1 text-frauwa-800">
-            Email Address
+          <label htmlFor="email" className={labelClass}>
+            Email address
           </label>
           <Input
             id="email"
@@ -87,45 +80,41 @@ const ContactFormFields = ({
             value={formData.email}
             onChange={handleChange}
             required
-            className="border-frauwa-200 focus:border-frauwa-800"
+            className={fieldClass}
           />
         </div>
         <div>
-          <label htmlFor="phone" className="block text-sm font-medium mb-1 text-frauwa-800">
-            Phone Number
+          <label htmlFor="phone" className={labelClass}>
+            Phone number
           </label>
           <Input
             id="phone"
             name="phone"
+            type="tel"
             placeholder="Enter your phone number"
             value={formData.phone}
             onChange={handleChange}
             required
-            className="border-frauwa-200 focus:border-frauwa-800"
+            className={fieldClass}
           />
         </div>
       </div>
-      
+
       <div>
-        <label htmlFor="service" className="block text-sm font-medium mb-1 text-frauwa-800">
-          Service Interested In
+        <label htmlFor="service" className={labelClass}>
+          Service interested in
         </label>
         <Select
           value={formData.service}
           onValueChange={handleSelectChange}
           onOpenChange={(open) => {
-            // Dispatch custom events when select opens/closes
-            if (open) {
-              document.dispatchEvent(new CustomEvent('selectOpen'));
-            } else {
-              document.dispatchEvent(new CustomEvent('selectClose'));
-            }
+            document.dispatchEvent(new CustomEvent(open ? "selectOpen" : "selectClose"));
           }}
         >
-          <SelectTrigger id="service" className="w-full border-frauwa-200 focus:border-frauwa-800">
+          <SelectTrigger id="service" className="h-11 w-full rounded-lg border-ink/15 bg-white text-[15px] text-ink">
             <SelectValue placeholder="Select a service" />
           </SelectTrigger>
-          <SelectContent 
+          <SelectContent
             className="radix-select-content"
             position="popper"
             sideOffset={5}
@@ -141,7 +130,7 @@ const ContactFormFields = ({
             <SelectItem value="sintered_stones">Sintered Stones</SelectItem>
             <SelectItem value="aluco_panels">Aluco Panels</SelectItem>
             <SelectItem value="3d_wall_panels">3D Wall Panels</SelectItem>
-            <SelectItem value="office_design">Office Space Design & Partitioning</SelectItem>
+            <SelectItem value="office_design">Office Space Design &amp; Partitioning</SelectItem>
             <SelectItem value="window_fabrication">Window Fabrication</SelectItem>
             <SelectItem value="window_installation">Window Installation</SelectItem>
             <SelectItem value="wall_cutting">Wall Cutting</SelectItem>
@@ -152,30 +141,33 @@ const ContactFormFields = ({
           </SelectContent>
         </Select>
       </div>
-      
+
       <div>
-        <label htmlFor="message" className="block text-sm font-medium mb-1 text-frauwa-800">
-          Your Message
+        <label htmlFor="message" className={labelClass}>
+          Your message
         </label>
         <Textarea
           id="message"
           name="message"
-          placeholder="Tell us about your project requirements"
+          placeholder="Tell us about your project — the building, the finish, the timeline"
           rows={4}
           value={formData.message}
           onChange={handleChange}
           required
-          className="border-frauwa-200 focus:border-frauwa-800"
+          className="min-h-[120px] rounded-lg border-ink/15 bg-white px-3.5 py-3 text-[15px] text-ink placeholder:text-ink/35 focus-visible:ring-2 focus-visible:ring-sage focus-visible:ring-offset-0"
         />
       </div>
-      
-      <Button 
-        type="submit" 
-        className="w-full bg-frauwa-800 hover:bg-frauwa-900 text-white" 
+
+      <Button
+        type="submit"
+        className="h-12 w-full rounded-full bg-ink text-[14px] font-medium text-paper hover:bg-ink-soft"
         disabled={isSubmitting}
       >
-        {isSubmitting ? 'Sending...' : 'Send Message'}
+        {isSubmitting ? "Sending..." : "Send message"}
       </Button>
+      <p className="text-center text-[12px] text-ink/45">
+        We&apos;ll open WhatsApp with your message ready to send.
+      </p>
     </form>
   );
 };

@@ -1,87 +1,91 @@
-
-import React, { useEffect } from 'react';
-import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
-import { WhatsappIcon } from './icons';
+import React from "react";
+import ActionLink from "./common/ActionLink";
 
 const Hero = () => {
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollTop = window.scrollY;
-      const parallaxBg = document.querySelector('.parallax-bg') as HTMLElement;
-
-      if (parallaxBg) {
-        parallaxBg.style.transform = `translateY(${scrollTop * 0.4}px)`;
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const scrollToContact = () => {
-    const contactSection = document.getElementById('contact');
-    if (contactSection) {
-      contactSection.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const scrollToServices = () => {
-    const servicesSection = document.getElementById('roofing');
-    if (servicesSection) {
-      servicesSection.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
-    <section className="relative h-screen min-h-[600px] flex items-center justify-center overflow-hidden">
-      {/* Background Image */}
-      <div 
-        className="absolute inset-0 w-full h-full bg-cover bg-center bg-no-repeat"
-        style={{
-          backgroundImage: `url('/lovable-uploads/1292275b-3430-4613-80bf-05939fca7ff5.png')`,
-          zIndex: 0
-        }}
+    <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-ink text-paper">
+      <img
+        src="/images/hero-roof.webp"
+        alt="Stone-coated roof tiles on a finished residential building in Nigeria"
+        width={1408}
+        height={768}
+        {...{ fetchpriority: "high" }}
+        decoding="async"
+        className="absolute inset-0 h-full w-full object-cover object-center"
       />
-      
-      {/* Green Gradient Overlay */}
-      <div 
-        className="absolute inset-0 w-full h-full"
-        style={{
-          background: `linear-gradient(135deg, rgba(166, 193, 149, 0.7) 0%, rgba(13, 77, 51, 0.7) 100%)`,
-          zIndex: 1,
-          mixBlendMode: 'multiply'
-        }}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-ink/25 md:to-transparent"
       />
-      
-      {/* Content */}
-      <div className="relative z-10 container mx-auto px-6 md:px-8 text-center md:text-left">
-        <div className="max-w-3xl">
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-display tracking-tightest text-white mb-6 leading-tight drop-shadow-lg" style={{ letterSpacing: "-0.036em" }}>
-            Elevate Your Space with Signature Roofing & Décor
+      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-ink/50" />
+
+      <div className="container-page relative flex flex-1 flex-col justify-between pb-10 pt-32 md:pb-14 md:pt-36">
+        <div className="mt-14 md:mt-24">
+          <p className="eyebrow text-sage-light">Roofing · Interiors · Façades — Nigeria</p>
+          <h1 className="headline mt-7 max-w-4xl text-[clamp(2.9rem,7.2vw,6.3rem)] text-paper">
+            Roofs, interiors
+            <br />
+            and façades,
+            <br />
+            <span className="text-sage-light">built to last.</span>
           </h1>
-          
-          <p className="text-white/80 text-lg md:text-xl mb-10 max-w-xl tracking-tighter drop-shadow-lg">
-            Premium roofing solutions and sophisticated interior & exterior décor services for the discerning Nigerian client.
-          </p>
-          
-          <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
-            <Button 
-              className="bg-white text-frauwa-800 hover:bg-white/90 rounded-full px-8 py-6 button-hover-effect group drop-shadow-lg"
-              onClick={scrollToContact}
-            >
-              <WhatsappIcon className="mr-2 h-5 w-5 text-frauwa-800 group-hover:rotate-12 transition-transform" />
-              Chat with Us
-            </Button>
-            <Button 
-              variant="outline" 
-              className="border-white text-white hover:bg-frauwa-800 hover:border-frauwa-800 bg-frauwa-800 rounded-full px-8 py-6 button-hover-effect group drop-shadow-lg"
-              onClick={scrollToServices}
-            >
-              Explore Services
-              <ArrowRight size={16} className="ml-2 group-hover:translate-x-1 transition-transform" />
-            </Button>
+        </div>
+
+        <div className="mt-16 grid items-end gap-10 md:mt-12 md:grid-cols-12">
+          <div className="md:col-span-5">
+            <p className="max-w-md text-[16.5px] leading-relaxed text-paper/75 md:text-[17.5px]">
+              Frauwa designs, fabricates and installs roofing, interior finishes and exterior
+              cladding for homes and commercial buildings across Nigeria. One crew, from first
+              measurement to final handover.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <ActionLink to="/#services" variant="solid">
+                Explore what we do
+              </ActionLink>
+              <ActionLink to="/projects" variant="outline">
+                View projects
+              </ActionLink>
+            </div>
           </div>
+
+          <div className="hidden md:col-span-4 md:col-start-9 md:block">
+            <div className="rounded-[6px] border border-paper/15 bg-ink/65 p-5 backdrop-blur-md">
+              <div className="flex items-center justify-between font-mono text-[10.5px] uppercase tracking-label text-paper/55">
+                <span className="inline-flex items-center gap-2">
+                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-sage-light" />
+                  Material library
+                </span>
+                <span>In stock</span>
+              </div>
+              <div className="mt-4 flex items-baseline gap-2">
+                <span className="text-[44px] font-normal leading-none tracking-[-0.04em] text-paper">40+</span>
+                <span className="font-mono text-[12px] text-sage-light">finishes</span>
+              </div>
+              <p className="mt-3 font-mono text-[10.5px] uppercase leading-relaxed tracking-[0.1em] text-paper/50">
+                UV marble · WPC · sintered stone · aluco · 3D panels
+              </p>
+              <div className="mt-4 h-px w-full bg-paper/15" />
+              <p className="mt-3 text-[13px] leading-relaxed text-paper/65">
+                Samples brought to your site before anything is ordered.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="pointer-events-none absolute right-[7%] top-[31%] hidden w-[248px] lg:block">
+        <div className="relative rounded-[6px] border border-paper/15 bg-ink/70 p-4 backdrop-blur-md">
+          <span
+            aria-hidden="true"
+            className="absolute -right-[74px] -top-[8px] flex h-4 w-4 items-center justify-center rounded-full border border-sage-light/70"
+          >
+            <span className="h-1.5 w-1.5 rounded-full bg-sage-light" />
+          </span>
+          <p className="font-mono text-[10.5px] uppercase tracking-label text-sage-light">01 · Roofing</p>
+          <p className="mt-2 text-[16px] font-medium leading-snug text-paper">Stone-coated Gerrard roof</p>
+          <p className="mt-1 text-[13px] leading-snug text-paper/60">
+            Aluminum roofing, cladding and rainwater systems
+          </p>
         </div>
       </div>
     </section>
