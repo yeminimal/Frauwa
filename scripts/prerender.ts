@@ -113,19 +113,46 @@ function buildRoutes(): RouteMeta[] {
   ];
 }
 
-function buildSitemap(routePaths: string[]) {
-  const lastmod = new Date().toISOString().slice(0, 10);
-  const urls = ["/", ...routePaths].map((routePath) => {
+const sitemapMeta: Record<string, { changeFrequency: string; priority: string }> = {
+  "/": { changeFrequency: "monthly", priority: "1.0" },
+  "/projects": { changeFrequency: "monthly", priority: "0.8" },
+  "/about": { changeFrequency: "monthly", priority: "0.7" },
+  "/journal": { changeFrequency: "weekly", priority: "0.8" },
+  "/privacy-policy": { changeFrequency: "yearly", priority: "0.3" },
+  "/terms-of-service": { changeFrequency: "yearly", priority: "0.3" },
+};
+
+const defaultSitemapMeta = { changeFrequency: "monthly", priority: "0.6" };
+
+function buildSitemap(routes: RouteMeta[]) {
+  const today = new Date().toISOString().slice(0, 10);
+  const entries = [{ path: "/", lastmod: today }, ...routes.map((route) => ({ path: route.path, lastmod: route.publishedTime ?? today }))];
+
+  const urls = entries.map(({ path: routePath, lastmod }) => {
     const loc = routePath === "/" ? `${site.url}/` : `${site.url}${routePath}`;
-    return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`;
+    const meta = sitemapMeta[routePath] ?? defaultSitemapMeta;
+    return [
+      "  <url>",
+      `    <loc>${loc}</loc>`,
+      `    <lastmod>${lastmod}</lastmod>`,
+      `    <changefreq>${meta.changeFrequency}</changefreq>`,
+      `    <priority>${meta.priority}</priority>`,
+      "  </url>",
+    ].join("\n");
   });
+
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`;
 }
 
 export function prerenderRoutes(): Plugin {
   return {
     name: "frauwa-prerender-routes",
-    apply: "build",
+    configureServer(server) {
+      server.middlewares.use("/sitemap.xml", (_req, res) => {
+        res.setHeader("Content-Type", "application/xml; charset=utf-8");
+        res.end(buildSitemap(buildRoutes()));
+      });
+    },
     closeBundle() {
       const distDir = path.resolve(process.cwd(), "dist");
       const templatePath = path.join(distDir, "index.html");
@@ -140,7 +167,7 @@ export function prerenderRoutes(): Plugin {
         fs.writeFileSync(outputPath, buildRouteHtml(template, route));
       }
 
-      fs.writeFileSync(path.join(distDir, "sitemap.xml"), buildSitemap(routes.map((route) => route.path)));
+      fs.writeFileSync(path.join(distDir, "sitemap.xml"), buildSitemap(routes));
     },
   };
 }
